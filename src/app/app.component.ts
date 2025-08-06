@@ -1,9 +1,11 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { EmployeeRegistrationComponent } from "./components/employee-registration/employee-registration.component";
+
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [EmployeeRegistrationComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })

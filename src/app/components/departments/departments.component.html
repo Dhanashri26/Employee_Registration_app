@@ -1,0 +1,39 @@
+<div class="row mb-3">
+  <div class="col-md-6">
+    <label class="form-label">Department *</label>
+    @for (dep of departments; track dep.name) {
+    <div class="form-check">
+      <input
+        class="form-check-input"
+        type="radio"
+        name="departmentRadio"
+        [id]="'dep-' + dep.name"
+        [value]="dep.name"
+        [checked]="selectedDepartment === dep.name"
+        (change)="onDepartmentRadioChange(dep.name)"
+      />
+      <label class="form-check-label" [for]="'dep-' + dep.name">{{
+        dep.name
+      }}</label>
+    </div>
+    }
+  </div>
+  <div class="col-md-6">
+    @if(selectedDepartment) {
+    <label class="form-label">Sub Department *</label>
+    @for (sub of subDepartments; track sub) {
+    <div class="form-check">
+      <input
+        class="form-check-input"
+        type="radio"
+        name="subDepartmentRadio"
+        [id]="'sub-' + sub"
+        [value]="sub"
+        [checked]="selectedSubDepartment === sub"
+        (change)="onSubDepartmentRadioChange(sub)"
+      />
+      <label class="form-check-label" [for]="'sub-' + sub">{{ sub }}</label>
+    </div>
+    } }
+  </div>
+</div>

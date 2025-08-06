@@ -1,0 +1,155 @@
+<div class="container mt-4">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white">
+      <h3>ADD EMPLOYEE</h3>
+    </div>
+    <div class="card-body">
+      <!-- Success/Error Messages -->
+      @if (submitMessage) 
+      {
+      <div class="alert alert-{{ submitMessageType === 'success' ? 'success' : 'danger'}} alert-dismissible fade show" role="alert">
+        {{ submitMessage }}
+        <button type="button" class="btn-close" (click)="submitMessage = ''"></button>
+      </div>
+      }
+
+      <!-- Employee Code Display at Top Right -->
+      @if (employeeCode && submitMessageType === 'success') {
+      <div class="d-flex justify-content-end mb-3">
+        <div class="alert alert-info d-flex align-items-center" role="alert">
+          <strong class="me-2">Employee Code:</strong>
+          <span class="badge bg-primary fs-6">{{ employeeCode }}</span>
+        </div>
+      </div>
+      }
+
+      <form class="mb-3" [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
+        <h6><strong>Basic Information</strong></h6>
+
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <label for="firstName" class="form-label">First Name *</label>
+            <input type="text" class="form-control" id="firstName"  formControlName="firstName"
+              [class.is-invalid]="registrationForm.get('firstName')?.touched && registrationForm.get('firstName')?.invalid" />
+             
+              
+            @if(registrationForm.get('firstName')?.touched && registrationForm.get('firstName')?.invalid) {
+            <div class="invalid-feedback">
+              @if(registrationForm.get('firstName')?.errors?.['required']) {
+              <div>First name is required</div>
+              } 
+              @if(registrationForm.get('firstName')?.errors?.['minlength']) {
+              <div>First name must be at least 3 characters</div>
+              } @if(registrationForm.get('firstName')?.errors?.['pattern']) {
+              <div>First name can only contain letters and spaces</div>
+              }
+            </div>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label for="lastName" class="form-label">Last Name *</label>
+            <input type="text" class="form-control" id="lastName" formControlName="lastName" 
+              [class.is-invalid]="registrationForm.get('lastName')?.touched && registrationForm.get('lastName')?.invalid"/>
+        
+            @if(registrationForm.get('lastName')?.touched && registrationForm.get('lastName')?.invalid) {
+            <div class="invalid-feedback">
+              @if(registrationForm.get('lastName')?.errors?.['required']) {
+              <div>Last name is required</div>
+              } @if(registrationForm.get('lastName')?.errors?.['minlength']) {
+              <div>Last name must be at least 3 characters</div>
+              } @if(registrationForm.get('lastName')?.errors?.['pattern']) {
+              <div>Last name can only contain letters and spaces</div>
+              }
+            </div>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label for="email" class="form-label">Email *</label>
+            <input type="email" class="form-control" id="email" formControlName="email"
+              [class.is-invalid]="registrationForm.get('email')?.touched && registrationForm.get('email')?.invalid"/>
+                
+            @if(registrationForm.get('email')?.touched && registrationForm.get('email')?.invalid) {
+            <div class="invalid-feedback">
+              @if(registrationForm.get('email')?.errors?.['required']) {
+              <div>Email is required</div>
+              } @if(registrationForm.get('email')?.errors?.['email']) {
+              <div>Please enter a valid email address</div>
+              }
+            </div>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label for="phoneNumber" class="form-label">Phone Number *</label>
+            <input type="text" class="form-control" id="phoneNumber" formControlName="phoneNumber" placeholder="Phone number"
+              [class.is-invalid]="registrationForm.get('phoneNumber')?.touched && registrationForm.get('phoneNumber')?.invalid" />
+                
+            @if(registrationForm.get('phoneNumber')?.touched && registrationForm.get('phoneNumber')?.invalid) {
+            <div class="invalid-feedback">
+              @if(registrationForm.get('phoneNumber')?.errors?.['required']) {
+              <div>Phone number is required</div>
+              } @if(registrationForm.get('phoneNumber')?.errors?.['pattern']) {
+              <div>Please enter a valid phone number</div>
+              }
+            </div>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label for="dob" class="form-label">Date of Birth (Optional)</label>
+            <input type="date" class="form-control" id="dob" formControlName="dob" 
+              [class.is-invalid]=" registrationForm.get('dob')?.touched &&  registrationForm.get('dob')?.invalid" />
+  
+            @if(registrationForm.get('dob')?.touched && registrationForm.get('dob')?.invalid) {     
+              <div class="invalid-feedback">Date of birth is required</div>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label for="joiningDate" class="form-label">Joining Date *</label>
+            <input type="date" class="form-control" id="joiningDate" formControlName="joiningDate"
+              [class.is-invalid]="registrationForm.get('joiningDate')?.touched && registrationForm.get('joiningDate')?.invalid" />
+                
+            @if(registrationForm.get('joiningDate')?.touched && registrationForm.get('joiningDate')?.invalid) {
+              <div class="invalid-feedback">
+                 @if(registrationForm.get('joiningDate')?.errors?.['required']) {
+                    <div>Joining Date is required</div>
+                  }
+              </div>
+            } @if(registrationForm.errors?.['joiningDateInvalid']) {
+            <div class="text-danger">
+              Joining date must be greater than Date of Birth.
+            </div>
+            }
+          </div>
+        </div>
+
+        @if (isSubmitting) {
+        <div class="d-flex justify-content-end align-items-center mb-2">
+          <span class="badge bg-info text-dark" style="font-size: 1.1rem">
+            {{ registrationForm.get("employeeCode")?.value }}
+          </span>
+        </div>
+        }
+
+        <!--Department Component-->
+        <app-departments></app-departments>
+
+        <!--Skill Component-->
+        <app-skills></app-skills>
+
+        <div class="d-flex justify-content-end mt-4">
+          <button class="btn btn-primary me-2" type="submit" [disabled]="isSubmitting">
+            @if (isSubmitting) {
+              <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span> Submitting... 
+            } 
+            @else { SUBMIT }
+          </button>
+          <button class="btn btn-secondary" type="button" (click)="resetForm()" [disabled]="isSubmitting"> RESET </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
